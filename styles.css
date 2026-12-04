@@ -1,0 +1,113 @@
+/* ===========================================================
+   GOTA A GOTA · styles.css
+   Aquí está TODO el aspecto del juego (colores, tamaños, botones).
+   Secciones: 1 Colores · 2 Página · 3 Juego · 4 Pantallas · 5 Botones
+   =========================================================== */
+
+/* ---------- 1. COLORES ----------
+   Se definen como variables (--nombre) para usarlas en todo el archivo.
+   Hay un juego de colores claros y otro oscuro (se elige según el sistema). */
+:root{
+  --fondo:#dff3fa;      /* color de la página */
+  --cielo-1:#eaf9ff;    /* degradado del lienzo: arriba */
+  --cielo-2:#b9e3f3;    /* degradado del lienzo: abajo */
+  --carril:rgba(10,120,170,.08); /* franja de las columnas */
+  --texto:#08324a;      /* texto principal */
+  --texto-suave:#3d6a80;/* texto secundario */
+  --acento:#0a8fbd;     /* línea y bordes */
+  --tarjeta:#ffffff;    /* fondo de las pantallas */
+  --boton:#0a8fbd;      /* fondo de botones */
+  --boton-texto:#ffffff;/* letra de botones */
+  /* respeta las barras del teléfono */
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:env(safe-area-inset-left,0px);   /* muescas laterales en horizontal */
+  padding-right:env(safe-area-inset-right,0px);
+  --barra:96px;         /* alto reservado para el consejo debajo del lienzo */
+}
+/* Colores oscuros: se activan si el sistema usa modo oscuro */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --fondo:#031a26; --cielo-1:#0a3550; --cielo-2:#04202e;
+    --carril:rgba(120,210,255,.07); --texto:#e3f6ff; --texto-suave:#9cc3d6;
+    --acento:#2cc4f2; --tarjeta:#0b2f42; --boton:#2cc4f2; --boton-texto:#032030;
+  }
+}
+/* Mismos colores oscuros, para forzarlos con data-theme="dark" */
+:root[data-theme="dark"]{
+  --fondo:#031a26; --cielo-1:#0a3550; --cielo-2:#04202e;
+  --carril:rgba(120,210,255,.07); --texto:#e3f6ff; --texto-suave:#9cc3d6;
+  --acento:#2cc4f2; --tarjeta:#0b2f42; --boton:#2cc4f2; --boton-texto:#032030;
+}
+
+/* ---------- 2. PÁGINA ---------- */
+*,*::before,*::after{box-sizing:border-box}   /* el padding ya no ensancha las cajas (evita desplazamiento lateral en móvil) */
+html,body{height:100%;margin:0}
+html{-webkit-text-size-adjust:100%; overscroll-behavior:none} /* el móvil no agranda el texto ni refresca al deslizar */
+body{
+  background:var(--fondo); color:var(--texto);
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  display:flex; justify-content:center; align-items:flex-start;
+  overscroll-behavior:none;
+  touch-action:manipulation;                 /* sin zoom por doble toque */
+  -webkit-tap-highlight-color:transparent;   /* sin destello gris al tocar */
+  -webkit-user-select:none; user-select:none; /* no se selecciona texto al mantener el dedo */
+  -webkit-touch-callout:none;
+}
+/* Caja del juego. Su ancho máximo se calcula para que el lienzo (2:3) y el consejo
+   QUEPAN SIEMPRE en la altura de la pantalla, sin tener que desplazar la página. */
+#app{
+  position:relative; width:100%; padding:8px;
+  --reservado:calc(var(--barra) + 16px + env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));
+  max-width:min(480px, calc((100vh - var(--reservado)) * 2 / 3 + 16px));   /* alternativa */
+  max-width:min(480px, calc((100dvh - var(--reservado)) * 2 / 3 + 16px)); /* alto real del móvil */
+}
+
+/* ---------- 3. JUEGO ---------- */
+canvas{
+  display:block; width:100%; height:auto; aspect-ratio:2/3; /* proporción 2:3 */
+  border-radius:18px; background:var(--cielo-2);
+  touch-action:none; /* evita que el dedo mueva la página al jugar */
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+#barra{display:flex; gap:10px; align-items:flex-start; margin:10px 4px 0}
+#consejo{flex:1; min-height:3.8em; font-size:.95rem; line-height:1.35; color:var(--texto-suave)}
+
+/* ---------- 4. PANTALLAS (menú y resultados) ----------
+   Se colocan encima del lienzo. El atributo "hidden" las oculta. */
+.pantalla{
+  position:absolute; top:8px; left:8px; right:8px; /* (alternativa para móviles antiguos) */
+  inset:8px 8px auto 8px; aspect-ratio:2/3;
+  border-radius:18px; padding:clamp(14px,4.5vw,22px); box-sizing:border-box; overflow:auto;
+  -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  background:var(--tarjeta);
+  background:color-mix(in srgb,var(--tarjeta) 95%,transparent);
+  display:flex; flex-direction:column; gap:12px;
+}
+/* Centrado que NO corta el contenido si no cabe (en pantallas pequeñas se puede desplazar) */
+.pantalla > :first-child{margin-top:auto}
+.pantalla > :last-child{margin-bottom:auto}
+.pantalla[hidden]{display:none}
+h1{margin:0; font-size:clamp(1.6rem,7vw,2rem); line-height:1.05}
+h2{margin:0; font-size:1.6rem}
+p{margin:0; line-height:1.4; color:var(--texto-suave)}
+.pista{font-size:.85rem}            /* texto pequeño del menú */
+#niveles{display:grid; gap:10px}    /* lista de niveles */
+#estrellas{font-size:1.8rem}
+dl{display:grid; grid-template-columns:1fr auto; gap:4px 12px; margin:0; color:var(--texto)}
+dd{margin:0; font-weight:700}
+
+/* ---------- 5. BOTONES ---------- */
+button{
+  font:inherit; border:0; border-radius:14px; padding:12px 16px; cursor:pointer;
+  min-height:44px;                 /* tamaño mínimo cómodo para el dedo */
+  touch-action:manipulation; -webkit-appearance:none; appearance:none;
+  background:var(--boton); color:var(--boton-texto); text-align:left;
+}
+button:focus-visible{outline:3px solid var(--texto); outline-offset:2px} /* visible con teclado */
+.nivel{display:flex; justify-content:space-between; align-items:center; font-weight:700}
+.nivel small{display:block; font-weight:400; opacity:.9}
+.secundario{background:transparent; color:var(--texto); border:2px solid var(--acento); text-align:center; padding:8px 12px}
+.fila{display:flex; gap:10px}
+.fila button{flex:1; text-align:center}

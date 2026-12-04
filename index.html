@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- ===========================================================
+     GOTA A GOTA · index.html
+     Solo contiene la ESTRUCTURA. El aspecto está en styles.css
+     y toda la lógica del juego está en game.js.
+     =========================================================== -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover: usa toda la pantalla del teléfono -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a8fbd">            <!-- color de la barra del navegador en el móvil -->
+  <meta name="mobile-web-app-capable" content="yes">     <!-- permite "Añadir a pantalla de inicio" (Android) -->
+  <meta name="apple-mobile-web-app-capable" content="yes"> <!-- lo mismo en iPhone -->
+  <title>Gota a gota: ritmo por el agua</title>
+  <link rel="stylesheet" href="styles.css"> <!-- el aspecto -->
+</head>
+<body>
+<main id="app">
+
+  <!-- Lienzo donde se dibuja el juego (lo controla game.js) -->
+  <canvas id="lienzo" aria-label="Zona de juego"></canvas>
+
+  <!-- Debajo del lienzo: consejo sobre el agua y botón de sonido -->
+  <div id="barra">
+    <div id="consejo"></div>
+    <button id="botonSonido" class="secundario" aria-label="Activar o silenciar el sonido">🔊</button>
+  </div>
+
+  <!-- Pantalla 1: menú de inicio (los botones de nivel los crea game.js dentro de #niveles) -->
+  <section id="menu" class="pantalla">
+    <h1>Gota a gota</h1>
+    <p>Casi toda el agua del planeta es salada: el agua dulce que podemos usar es muy poca. Cada gota que cuidas cuenta.</p>
+    <p>Cada gota cae en el tiempo de la melodía: tócala con las teclas D F J K o tocando las columnas con el dedo, y la canción se toca contigo. Las columnas son buenas acciones. Evita lo que contamina. Cada 10 aciertos seguidos sube tu multiplicador, hasta x4.</p>
+    <div id="niveles"></div>
+    <p class="pista">Psst: consigue 3 estrellas en el nivel Río y descubrirás un nivel secreto.</p>
+  </section>
+
+  <!-- Pantalla 2: resultados al terminar un nivel (game.js rellena los textos) -->
+  <section id="final" class="pantalla" hidden>
+    <h2 id="finalTitulo"></h2>
+    <div id="estrellas" aria-label="Estrellas"></div>
+    <dl id="finalDatos"></dl>
+    <p id="finalReto"></p>
+    <div class="fila">
+      <button id="botonReintentar">Reintentar</button>
+      <button id="botonMenu" class="secundario">Niveles</button>
+    </div>
+  </section>
+
+</main>
+<script src="game.js"></script> <!-- la lógica del juego -->
+</body>
+</html>
